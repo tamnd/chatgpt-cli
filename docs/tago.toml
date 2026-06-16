@@ -1,0 +1,10 @@
+title       = "chatgpt"
+baseURL     = "https://chatgpt-cli.tamnd.com/"
+description = "Parse your ChatGPT conversation export from the terminal"
+contentDir  = "content"
+outputDir   = "public"
+theme       = "tago-doks"
+syntaxHighlight = "true"
+
+[params]
+github = "https://github.com/tamnd/chatgpt-cli"
