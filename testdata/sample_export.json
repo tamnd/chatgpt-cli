@@ -1,0 +1,181 @@
+[
+  {
+    "id": "conv-001",
+    "title": "Go generics",
+    "create_time": 1700000000.0,
+    "update_time": 1700000100.0,
+    "current_node": "node-d",
+    "is_archived": false,
+    "gizmo_id": null,
+    "conversation_template_id": null,
+    "plugin_ids": null,
+    "safe_urls": [],
+    "mapping": {
+      "node-a": {
+        "id": "node-a",
+        "parent": null,
+        "children": ["node-b"],
+        "message": null
+      },
+      "node-b": {
+        "id": "node-b",
+        "parent": "node-a",
+        "children": ["node-c", "node-e"],
+        "message": {
+          "id": "msg-b",
+          "author": {"role": "user", "name": null, "metadata": {}},
+          "create_time": 1700000001.0,
+          "update_time": 1700000001.0,
+          "content": {"content_type": "text", "parts": ["What is any vs interface{}?"]},
+          "status": "finished_successfully",
+          "end_turn": null,
+          "weight": 1.0,
+          "metadata": {"model_slug": "", "message_type": "next", "parent_id": "node-a"},
+          "recipient": "all"
+        }
+      },
+      "node-c": {
+        "id": "node-c",
+        "parent": "node-b",
+        "children": ["node-d"],
+        "message": {
+          "id": "msg-c",
+          "author": {"role": "assistant", "name": null, "metadata": {}},
+          "create_time": 1700000010.0,
+          "update_time": 1700000010.0,
+          "content": {"content_type": "text", "parts": ["In Go 1.18, any is an alias for interface{}."]},
+          "status": "finished_successfully",
+          "end_turn": true,
+          "weight": 1.0,
+          "metadata": {"model_slug": "gpt-4o", "message_type": "next", "parent_id": "node-b"},
+          "recipient": "all"
+        }
+      },
+      "node-d": {
+        "id": "node-d",
+        "parent": "node-c",
+        "children": [],
+        "message": {
+          "id": "msg-d",
+          "author": {"role": "user", "name": null, "metadata": {}},
+          "create_time": 1700000020.0,
+          "update_time": 1700000020.0,
+          "content": {"content_type": "text", "parts": ["Can I use generics with it?"]},
+          "status": "finished_successfully",
+          "end_turn": null,
+          "weight": 1.0,
+          "metadata": {"model_slug": "", "message_type": "next", "parent_id": "node-c"},
+          "recipient": "all"
+        }
+      },
+      "node-e": {
+        "id": "node-e",
+        "parent": "node-b",
+        "children": [],
+        "message": {
+          "id": "msg-e",
+          "author": {"role": "assistant", "name": null, "metadata": {}},
+          "create_time": 1700000005.0,
+          "update_time": 1700000005.0,
+          "content": {"content_type": "text", "parts": ["interface{} is the pre-1.18 spelling."]},
+          "status": "finished_successfully",
+          "end_turn": true,
+          "weight": 1.0,
+          "metadata": {"model_slug": "gpt-4o", "message_type": "next", "parent_id": "node-b"},
+          "recipient": "all"
+        }
+      }
+    }
+  },
+  {
+    "id": "conv-002",
+    "title": "Python list comprehension",
+    "create_time": 1700100000.0,
+    "update_time": 1700100050.0,
+    "current_node": "node-z",
+    "is_archived": true,
+    "gizmo_id": null,
+    "conversation_template_id": null,
+    "plugin_ids": null,
+    "safe_urls": [],
+    "mapping": {
+      "node-y": {
+        "id": "node-y",
+        "parent": null,
+        "children": ["node-z"],
+        "message": null
+      },
+      "node-z": {
+        "id": "node-z",
+        "parent": "node-y",
+        "children": [],
+        "message": {
+          "id": "msg-z",
+          "author": {"role": "assistant", "name": null, "metadata": {}},
+          "create_time": 1700100010.0,
+          "update_time": 1700100010.0,
+          "content": {"content_type": "text", "parts": ["[x*2 for x in range(10)]"]},
+          "status": "finished_successfully",
+          "end_turn": true,
+          "weight": 1.0,
+          "metadata": {"model_slug": "gpt-3.5-turbo", "message_type": "next", "parent_id": "node-y"},
+          "recipient": "all"
+        }
+      }
+    }
+  },
+  {
+    "id": "conv-003",
+    "title": "Tool use example",
+    "create_time": 1700200000.0,
+    "update_time": 1700200100.0,
+    "current_node": "node-t3",
+    "is_archived": false,
+    "gizmo_id": null,
+    "conversation_template_id": null,
+    "plugin_ids": null,
+    "safe_urls": [],
+    "mapping": {
+      "node-t1": {
+        "id": "node-t1",
+        "parent": null,
+        "children": ["node-t2"],
+        "message": null
+      },
+      "node-t2": {
+        "id": "node-t2",
+        "parent": "node-t1",
+        "children": ["node-t3"],
+        "message": {
+          "id": "msg-t2",
+          "author": {"role": "user", "name": null, "metadata": {}},
+          "create_time": 1700200001.0,
+          "update_time": 1700200001.0,
+          "content": {"content_type": "text", "parts": ["Search for the current date"]},
+          "status": "finished_successfully",
+          "end_turn": null,
+          "weight": 1.0,
+          "metadata": {"model_slug": "", "message_type": "next", "parent_id": "node-t1"},
+          "recipient": "all"
+        }
+      },
+      "node-t3": {
+        "id": "node-t3",
+        "parent": "node-t2",
+        "children": [],
+        "message": {
+          "id": "msg-t3",
+          "author": {"role": "tool", "name": null, "metadata": {}},
+          "create_time": 1700200010.0,
+          "update_time": 1700200010.0,
+          "content": {"content_type": "text", "parts": ["2026-06-16"]},
+          "status": "finished_successfully",
+          "end_turn": true,
+          "weight": 1.0,
+          "metadata": {"model_slug": "gpt-4-turbo", "message_type": "tool", "parent_id": "node-t2"},
+          "recipient": "all"
+        }
+      }
+    }
+  }
+]
