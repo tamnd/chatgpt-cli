@@ -1,5 +1,4 @@
-// Package cli assembles the chatgpt command tree from the chatgpt
-// domain on top of the any-cli/kit framework.
+// Package cli assembles the chatgpt command tree.
 package cli
 
 import (
@@ -14,21 +13,20 @@ var (
 	Date    = "unknown"
 )
 
-// NewApp assembles the kit application from the chatgpt domain. The
-// domain's Register installs the client factory and every operation, so the
-// binary and a host (ant, which blank-imports the package) share one source of
-// truth. kit.Run turns the App into the CLI, plus the serve and mcp surfaces and
-// the typed-error-to-exit-code mapping.
-//
-// To add a command, declare it in chatgpt/domain.go with kit.Handle and it
-// appears here automatically. Reach for app.AddCommand only for a verb that does
-// not fit the emit-records shape, the way version does below.
+// NewApp assembles the kit application. The export, search, and stats commands
+// are registered as kit escape-hatch commands because they operate on local
+// files rather than emitting domain records over HTTP.
 func NewApp() *kit.App {
 	id := chatgpt.Domain{}.Info().Identity
 	id.Version = Version
 
 	app := kit.New(id)
 	(chatgpt.Domain{}).Register(app)
+
+	app.AddCommand(newExportCmd())
+	app.AddCommand(newSearchCmd())
+	app.AddCommand(newStatsCmd())
 	app.AddCommand(newVersionCmd())
+
 	return app
 }
